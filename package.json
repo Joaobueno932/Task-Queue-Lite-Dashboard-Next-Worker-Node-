@@ -1,0 +1,27 @@
+{
+  "name": "task-queue-lite",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:web\" \"npm:worker\"",
+    "dev:web": "next dev -p 5179",
+    "worker": "ts-node src/worker.ts",
+    "build": "next build",
+    "start": "next start -p 5179",
+    "enqueue": "ts-node src/enqueue.ts sample-task"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "better-sqlite3": "10.0.0",
+    "concurrently": "9.0.1"
+  },
+  "devDependencies": {
+    "typescript": "5.5.4",
+    "ts-node": "10.9.2",
+    "@types/node": "20.14.12",
+    "@types/react": "18.2.79"
+  }
+}
